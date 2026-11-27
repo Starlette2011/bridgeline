@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridgeline — school notices, made clear</title>
+  <meta name="description" content="Bridgeline turns confusing school notices into plain-language summaries, deadlines, calendar reminders, read-aloud audio and replies, in your own language.">
+  <meta name="theme-color" content="#ebeee7">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript><p style="padding:1rem">Bridgeline needs JavaScript. Please enable it and reload.</p></noscript>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- Shared engraved compass mark -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="compass" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2.2" />
+      <circle cx="32" cy="32" r="25.5" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5" />
+      <g fill="currentColor" opacity=".85">
+        <path d="M32 32 L46 18 L35.2 34.4 Z" />
+        <path d="M32 32 L46 46 L29.6 35.2 Z" />
+        <path d="M32 32 L18 46 L28.8 29.6 Z" />
+        <path d="M32 32 L18 18 L34.4 28.8 Z" />
+      </g>
+      <g stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+        <path d="M32 8 L35.5 28.5 L32 32 Z" fill="currentColor" />
+        <path d="M32 8 L28.5 28.5 L32 32 Z" fill="none" />
+        <path d="M56 32 L35.5 35.5 L32 32 Z" fill="currentColor" />
+        <path d="M56 32 L35.5 28.5 L32 32 Z" fill="none" />
+        <path d="M32 56 L28.5 35.5 L32 32 Z" fill="currentColor" />
+        <path d="M32 56 L35.5 35.5 L32 32 Z" fill="none" />
+        <path d="M8 32 L28.5 28.5 L32 32 Z" fill="currentColor" />
+        <path d="M8 32 L28.5 35.5 L32 32 Z" fill="none" />
+      </g>
+      <circle cx="32" cy="32" r="1.8" style="fill:var(--paper)" stroke="currentColor" stroke-width="1" />
+    </symbol>
+  </svg>
+
+  <!-- ============ Landing scene ============ -->
+  <section class="landing" id="top" aria-label="Welcome to Bridgeline">
+    <video class="landing__video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+      <source type="video/mp4" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260928_144832_2b6b23aa-4416-4fcb-9df4-132349c59edc.mp4">
+    </video>
+    <div class="landing__content">
+      <svg class="landing__mark" viewBox="0 0 64 64" role="img" aria-label="Bridgeline compass"><use href="#compass"/></svg>
+      <h1 class="landing__brand"><a href="#app" aria-label="Bridgeline — start">bridgeline</a></h1>
+      <p class="landing__tagline">School notices, made clear. Plain words, real deadlines, in your family&rsquo;s own language.</p>
+      <nav class="landing__nav" aria-label="Get started">
+        <ul>
+          <li><a href="#app" data-go="analyze">Understand</a></li>
+          <li><a href="#app" data-go="notices">My Notices</a></li>
+          <li><a href="#app" data-go="reply">Reply</a></li>
+          <li><a href="#app" data-go="ask">Ask</a></li>
+          <li><a href="#app" data-go="teacher">For Schools</a></li>
+          <li><a href="#app" data-go="demo">Live Demo</a></li>
+          <li><a href="#app" data-go="settings">Settings</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+      <p class="landing__copy">&copy; <span id="year" class="year">2026</span> Bridgeline &middot; free, private, in 26 languages</p>
+    </div>
+    <a class="landing__begin" href="#app" data-go="analyze"><span>Begin</span><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </section>
+
+  <!-- ============ App ============ -->
+  <div class="app" id="app">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Bridgeline, back to the top">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#compass"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">bridgeline</span>
+        <span class="brand__tag" data-i18n="tagline">School notices, made clear — in your language.</span>
+      </span>
+    </a>
+    <div class="tools">
+      <label class="sr" for="lang">Language</label>
+      <select id="lang"></select>
+      <button type="button" id="tourBtn" class="icon-btn wide tour-launch" aria-label="Watch the live demo">&#9656; Live demo</button>
+      <button type="button" id="aiBtn" class="icon-btn wide" title="Settings" aria-label="Settings">Settings</button>
+      <button type="button" id="easyBtn" class="icon-btn wide" aria-pressed="false" title="Easy mode: big, simple view" data-i18n="easy">Easy mode</button>
+      <button type="button" id="fontBtn" class="icon-btn" aria-pressed="false" title="Easy-reading font" aria-label="Easy-reading font">Aa</button>
+      <button type="button" id="fontMinus" class="icon-btn" data-i18n-title="fontSmaller" title="Smaller text" aria-label="Smaller text">A&minus;</button>
+      <button type="button" id="fontPlus" class="icon-btn" data-i18n-title="fontLarger" title="Larger text" aria-label="Larger text">A+</button>
+      <button type="button" id="contrastBtn" class="icon-btn" aria-pressed="false" data-i18n-title="contrast" title="High contrast" aria-label="High contrast"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+      <button type="button" id="themeBtn" class="icon-btn" aria-pressed="false" data-i18n-title="theme" title="Dark mode" aria-label="Dark mode">&#9790;</button>
+      <span id="modeBadge" class="badge" role="status"></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="t-analyze" data-tab="analyze" aria-selected="true" aria-controls="tab-analyze" data-i18n="tabAnalyze">Understand a notice</button>
+    <button role="tab" id="t-notices" data-tab="notices" aria-selected="false" aria-controls="tab-notices" tabindex="-1" data-i18n="tabNotices">My notices</button>
+    <button role="tab" id="t-reply" data-tab="reply" aria-selected="false" aria-controls="tab-reply" tabindex="-1" data-i18n="tabReply">Reply</button>
+    <button role="tab" id="t-ask" data-tab="ask" aria-selected="false" aria-controls="tab-ask" tabindex="-1" data-i18n="tabAsk">Ask</button>
+    <button role="tab" id="t-teacher" data-tab="teacher" aria-selected="false" aria-controls="tab-teacher" tabindex="-1" data-i18n="tabTeacher">For schools</button>
+  </nav>
+
+  <main id="main">
+    <section id="aiPanel" class="card" hidden aria-labelledby="aiTitle">
+      <h2 id="aiTitle">Settings</h2>
+      <h3 class="sub">Free translation</h3>
+      <p class="muted small">Translation tries your device first (private and offline, in browsers that support it). If that is not available, short pieces of the notice are sent to MyMemory, a free online service, with emails, phone numbers, IDs and the names you listed masked first.</p>
+      <label class="check"><input type="checkbox" id="mtOnline" checked> <span>Allow free online translation (MyMemory)</span></label>
+      <label><span class="label">Email (optional)</span><input id="mtEmail" type="text" autocomplete="email" placeholder="you@example.com"></label>
+      <p class="muted small">Adding an email raises the free daily limit of MyMemory from about 5,000 to 50,000 characters. It is stored only on this device and sent only to MyMemory.</p>
+      <div id="keyBlock">
+        <h3 class="sub">AI with your own key (best quality)</h3>
+        <p class="muted small">Unlocks natural translation in 26 languages, photo and PDF reading, smarter replies and Q&amp;A. Your key is stored only on this device and sent only to api.anthropic.com. Use a key with a low spending limit, and never on a shared computer.</p>
+        <div class="grid2">
+          <label><span class="label">API key</span><input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
+          <label><span class="label">Model</span><input id="aiModel" type="text" spellcheck="false" placeholder="claude-sonnet-5-5"></label>
+        </div>
+      </div>
+      <div class="row wrap">
+        <button type="button" id="aiSave" class="btn primary">Save</button>
+        <button type="button" id="aiRemove" class="btn ghost">Remove API key</button>
+        <span id="aiStatus" class="muted" role="status"></span>
+      </div>
+    </section>
+
+    <div id="demoBanner" class="banner" hidden></div>
+    <div id="dueBanner" class="banner warn" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- 1. Understand -->
+    <section id="tab-analyze" class="panel" role="tabpanel" aria-labelledby="t-analyze">
+      <div class="card input-card" id="dropZone">
+        <label for="noticeText" class="label" data-i18n="pasteLabel">Paste the notice text</label>
+        <textarea id="noticeText" dir="auto" rows="8" data-i18n-ph="pastePh" placeholder="Paste a school message here, or add a photo or PDF…"></textarea>
+
+        <div class="row wrap">
+          <label class="btn ghost" for="cameraInput"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h2.5L6 3h4l1.5 2H14v8H2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><circle cx="8" cy="8.7" r="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg> <span data-i18n="takePhoto">Take photo</span></label>
+          <input id="cameraInput" class="sr" type="file" accept="image/*" capture="environment">
+          <label class="btn ghost" for="fileInput"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 4.5 5.6 9.4a1.6 1.6 0 0 0 2.3 2.3l5-5a3 3 0 0 0-4.3-4.3l-5 5a4.4 4.4 0 0 0 6.2 6.2l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> <span data-i18n="uploadFile">Upload photo or PDF</span></label>
+          <input id="fileInput" class="sr" type="file" accept="image/*,application/pdf">
+          <span id="fileName" class="muted"></span>
+          <button type="button" id="clearBtn" class="btn link" data-i18n="clear">Clear</button>
+        </div>
+
+        <div class="row wrap samples">
+          <span class="muted" data-i18n="samples">Try a sample:</span>
+          <span id="sampleChips" class="chips"></span>
+        </div>
+
+        <details class="options">
+          <summary><span data-i18n="level">Reading level</span> · <span id="levelLabel"></span></summary>
+          <div class="grid2">
+            <label>
+              <span class="label" data-i18n="level">Reading level</span>
+              <select id="level">
+                <option value="3" data-i18n="lvl3">3rd grade (simplest)</option>
+                <option value="5" data-i18n="lvl5" selected>5th grade</option>
+                <option value="8" data-i18n="lvl8">8th grade</option>
+              </select>
+            </label>
+            <label>
+              <span class="label" data-i18n="hideNames">Names to hide (comma-separated)</span>
+              <input id="hideNames" type="text" placeholder="e.g. Maria, Lopez">
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" id="redact" checked> <span data-i18n="hide">Hide emails and phone numbers before AI sees them</span></label>
+          <p class="muted small">Photos and PDFs are sent to the AI as they are. Paste the text if you want private details hidden.</p>
+        </details>
+
+        <div class="row">
+          <button type="button" id="analyzeBtn" class="btn primary big" data-i18n="analyze">Explain this notice</button>
+          <span id="status" class="muted" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. My notices -->
+    <section id="tab-notices" class="panel" role="tabpanel" aria-labelledby="t-notices" hidden>
+      <div id="agenda"></div>
+      <div id="noticeList"></div>
+      <div class="card">
+        <div class="row wrap">
+          <button type="button" id="allIcs" class="btn ghost" data-i18n="addAll">Add everything to calendar (.ics)</button>
+          <button type="button" id="remindBtn" class="btn ghost" data-i18n="reminders">Remind me on this device</button>
+          <button type="button" id="backupBtn" class="btn ghost" data-i18n="backup">Back up (.json)</button>
+          <label class="btn ghost" for="restoreInput" data-i18n="restore">Restore</label>
+          <input id="restoreInput" class="sr" type="file" accept="application/json">
+          <button type="button" id="wipeBtn" class="btn danger" data-i18n="clearAll">Delete all my data</button>
+        </div>
+        <p class="muted small" data-i18n="savedLocal">Saved on this device only. Nothing is stored on our server.</p>
+      </div>
+    </section>
+
+    <!-- 3. Reply -->
+    <section id="tab-reply" class="panel" role="tabpanel" aria-labelledby="t-reply" hidden>
+      <div class="card">
+        <p class="muted" data-i18n="replyIntro">Say what you want to tell the school, in your own language. Bridgeline writes a polite English message.</p>
+        <div class="grid2">
+          <label><span class="label" data-i18n="forNotice">About this notice</span><select id="replyNotice"></select></label>
+          <label><span class="label" data-i18n="quick">Quick reply</span>
+            <select id="replyIntent">
+              <option value="custom" data-i18n="i_custom">Custom message</option>
+              <option value="confirm" data-i18n="i_confirm">We will do it / confirm</option>
+              <option value="decline" data-i18n="i_decline">We cannot take part</option>
+              <option value="question" data-i18n="i_question">I have a question</option>
+              <option value="extension" data-i18n="i_extension">I need more time</option>
+              <option value="help_paying" data-i18n="i_help_paying">I need help paying</option>
+              <option value="interpreter" data-i18n="i_interpreter">I need an interpreter / translation</option>
+            </select>
+          </label>
+        </div>
+        <label class="label" for="replyText" data-i18n="yourWords">Your words (any language)</label>
+        <textarea id="replyText" dir="auto" rows="5"></textarea>
+        <div class="row wrap">
+          <button type="button" id="replyMic" class="btn ghost" data-i18n="dictate">Speak</button>
+          <button type="button" id="replyBtn" class="btn primary" data-i18n="makeReply">Write the English message</button>
+          <span id="replyStatus" class="muted" role="status"></span>
+        </div>
+      </div>
+      <div id="replyOut"></div>
+    </section>
+
+    <!-- 4. Ask -->
+    <section id="tab-ask" class="panel" role="tabpanel" aria-labelledby="t-ask" hidden>
+      <div class="card">
+        <p class="muted" data-i18n="askIntro">Ask anything about a notice. Answers come only from the notice, with the exact sentence shown.</p>
+        <label><span class="label" data-i18n="forNotice">About this notice</span><select id="askNotice"></select></label>
+        <div id="askSuggest" class="chips"></div>
+        <div id="chatLog" class="chat" aria-live="polite"></div>
+        <div class="row wrap">
+          <label class="sr" for="askInput">Question</label>
+          <input id="askInput" type="text" data-i18n-ph="askPh" placeholder="Type or speak your question…">
+          <button type="button" id="askMic" class="btn ghost" data-i18n="dictate">Speak</button>
+          <button type="button" id="askBtn" class="btn primary" data-i18n="send">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Teacher -->
+    <section id="tab-teacher" class="panel" role="tabpanel" aria-labelledby="t-teacher" hidden>
+      <div class="card" id="teacherIn">
+        <p class="muted" data-i18n="teacherIntro">Write your message in English. Bridgeline simplifies it and translates it for families.</p>
+        <label class="label" for="teacherTpl">Template</label>
+        <select id="teacherTpl"></select>
+        <label class="label" for="teacherText" data-i18n="teacherPh">Write a family message in English…</label>
+        <textarea id="teacherText" dir="auto" rows="7"></textarea>
+        <div id="teacherMeter" class="meter-row"></div>
+        <div id="clarityOut"></div>
+        <fieldset class="langs">
+          <legend data-i18n="languagesTo">Translate into</legend>
+          <div id="teacherLangs" class="chips"></div>
+        </fieldset>
+        <div class="row wrap">
+          <button type="button" id="teacherBtn" class="btn primary" data-i18n="simplify">Simplify and translate</button>
+          <span id="teacherStatus" class="muted" role="status"></span>
+        </div>
+      </div>
+      <div id="teacherOut"></div>
+    </section>
+  </main>
+
+  <footer class="landing landing--foot" id="about" aria-label="About Bridgeline">
+    <video class="landing__video" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+      <source type="video/mp4" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260928_144832_2b6b23aa-4416-4fcb-9df4-132349c59edc.mp4">
+    </video>
+    <div class="landing__content">
+      <svg class="landing__mark" viewBox="0 0 64 64" role="img" aria-label="Bridgeline compass"><use href="#compass"/></svg>
+      <p class="landing__brand"><a href="#top" aria-label="Bridgeline, back to the top">bridgeline</a></p>
+      <p class="landing__tagline">Built so every family can understand school. A communication aid, not an official translation: always check dates, prices and requirements with the school.</p>
+      <nav class="landing__nav" aria-label="Footer">
+        <ul>
+          <li><a href="#app" data-go="analyze">Understand</a></li>
+          <li><a href="#app" data-go="notices">My Notices</a></li>
+          <li><a href="#app" data-go="reply">Reply</a></li>
+          <li><a href="#app" data-go="ask">Ask</a></li>
+          <li><a href="#app" data-go="teacher">For Schools</a></li>
+          <li><a href="#app" data-go="demo">Live Demo</a></li>
+          <li><a href="#app" data-go="settings">Settings</a></li>
+          <li><a href="#top">Back to Top</a></li>
+        </ul>
+      </nav>
+      <p class="landing__copy">&copy; <span class="year">2026</span> Bridgeline &middot; saved on your device only</p>
+    </div>
+  </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="assistant.js"></script>
+</body>
+</html>
